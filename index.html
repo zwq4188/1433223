@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤서하 포트폴리오 · Yun Seoha Portfolio</title>
+<style>
+  /* ===== 基础与配色：奶油色 + 深绿色 ===== */
+  :root{
+    --cream:#f5ecdc;
+    --cream-2:#efe3cf;
+    --green:#2e4a38;
+    --green-2:#3c5f49;
+    --ink:#2b332c;
+    --muted:#6b7268;
+    --accent:#c05a3a;
+    --card:#fffdf8;
+    --line:#e2d6bd;
+    --shadow:0 10px 24px rgba(46,74,56,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  html,body{overflow-x:hidden;}
+  body{
+    font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;min-width:0;}
+
+  /* ===== 顶部导航（sticky，不用 fixed） ===== */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,236,220,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1080px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--green);}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--green);}
+  nav.menu{display:flex;gap:22px;flex-wrap:wrap;}
+  nav.menu a{font-size:15px;color:var(--green-2);}
+  nav.menu a:hover{color:var(--accent);}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--green);}
+
+  /* ===== Hero / 自我介绍 ===== */
+  .hero{padding:64px 0 40px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  }
+  .hero-grid>*{min-width:0;}
+  .tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .tag{
+    background:var(--cream-2);color:var(--green);
+    border:1px solid var(--line);border-radius:999px;
+    padding:5px 14px;font-size:13px;max-width:100%;
+  }
+  h1{font-size:44px;line-height:1.2;color:var(--green);letter-spacing:-.5px;}
+  .h-sub{font-size:20px;color:var(--muted);margin:8px 0 18px;}
+  .hero p.lead{max-width:46ch;color:var(--ink);}
+  .hero-meta{display:flex;gap:18px 24px;flex-wrap:wrap;margin:22px 0;}
+  .hero-meta .m b{display:block;color:var(--green);font-size:14px;}
+  .hero-meta .m span{font-size:15px;}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+  .btn{
+    border:none;border-radius:12px;padding:12px 20px;font-size:15px;
+    background:var(--green);color:#fff;
+  }
+  .btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green);}
+  .btn:hover{opacity:.92;}
+
+  /* 工作室插画容器（提示词2/3：.scene-motion） */
+  .scene-motion{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:22px;padding:18px;box-shadow:var(--shadow);
+    transform-origin:center center;will-change:transform;
+  }
+  .scene-motion svg{display:block;width:100%;height:auto;max-width:100%;}
+  .scene-caption{
+    margin-top:12px;font-size:13px;color:var(--muted);text-align:center;
+  }
+  .motion-controls{margin-top:10px;display:flex;justify-content:center;gap:10px;}
+  .btn.small{padding:8px 14px;font-size:13px;border-radius:10px;}
+
+  /* ===== 通用区块 ===== */
+  section{padding:48px 0;}
+  .sec-title{font-size:28px;color:var(--green);margin-bottom:6px;}
+  .sec-sub{color:var(--muted);margin-bottom:26px;}
+
+  /* 项目卡片 */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .proj-grid>*{min-width:0;}
+  .proj-card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px;display:flex;flex-direction:column;gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .proj-card .kicker{font-size:12px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;}
+  .proj-card h3{font-size:18px;color:var(--green);}
+  .proj-card p{font-size:14px;color:var(--muted);}
+  .card-tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .card-tags span{font-size:12px;background:var(--cream-2);color:var(--green-2);border-radius:8px;padding:3px 10px;}
+  .proj-card .open-detail{margin-top:auto;align-self:flex-start;background:none;border:none;color:var(--green);font-weight:600;padding:6px 0;}
+
+  /* 技能 / 活动 */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .two-col>*{min-width:0;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;}
+  .skill-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+  .skill-list span{background:var(--cream-2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px;}
+  .timeline{margin-top:8px;}
+  .timeline li{list-style:none;padding:12px 0;border-bottom:1px dashed var(--line);}
+  .timeline li:last-child{border-bottom:none;}
+  .timeline .when{font-size:13px;color:var(--accent);}
+  .timeline .what{font-weight:600;color:var(--green);}
+  .timeline .desc{font-size:14px;color:var(--muted);}
+
+  /* 联系 */
+  .contact-box{background:var(--green);color:#fff;border-radius:22px;padding:36px;text-align:center;}
+  .contact-box h2{margin-bottom:8px;}
+  .contact-box a{text-decoration:underline;}
+  .disclaimer{margin-top:18px;font-size:13px;color:var(--muted);text-align:center;}
+
+  footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--muted);}
+
+  /* ===== 详情弹窗 ===== */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(30,40,32,.45);z-index:100;
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-mask.open{display:flex;}
+  .modal{
+    background:var(--card);border-radius:20px;max-width:560px;width:100%;
+    padding:28px;max-height:80vh;overflow:auto;position:relative;
+  }
+  .modal h3{color:var(--green);margin-bottom:14px;font-size:20px;}
+  .modal .row{margin-bottom:14px;}
+  .modal .row b{color:var(--accent);display:block;font-size:13px;margin-bottom:2px;}
+  .modal .close{
+    position:absolute;top:16px;right:16px;background:none;border:none;
+    font-size:22px;color:var(--muted);line-height:1;
+  }
+
+  /* ===== 响应式：手机 ===== */
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:28px;}
+    /* 手机上插画放在文字下方 */
+    .hero-grid .scene-motion{order:2;}
+    .proj-grid{grid-template-columns:1fr;}
+    .two-col{grid-template-columns:1fr;}
+    h1{font-size:34px;}
+  }
+  @media (max-width:600px){
+    nav.menu{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      background:var(--cream);flex-direction:column;padding:14px 24px;
+      border-bottom:1px solid var(--line);
+    }
+    nav.menu.open{display:flex;}
+    .nav-toggle{display:block;}
+  }
+  /* 减少动态效果偏好：完全关闭动画 */
+  @media (prefers-reduced-motion:reduce){
+    .scene-motion{animation:none!important;transform:none!important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><span class="dot"></span>모아이 포트폴리오</a>
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기/닫기">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#about">소개</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Activity</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 自我介绍 + 工作室插画 ===== -->
+<main id="top">
+  <section class="hero" id="about">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <div class="tag-row">
+          <span class="tag">Soldam대학교 경영정보학과</span>
+          <span class="tag">목표 기업: Moabit 에너지</span>
+        </div>
+        <h1>Yun Seoha <span style="color:var(--accent)">*</span></h1>
+        <p class="h-sub">윤서하 · 데이터 기획자 지망생</p>
+        <p class="lead">
+          경영정보학과에서 데이터를 수집·정리하고 문제를 발견하는 과정을 연습해 왔습니다.
+          에너지 분야의 서비스 개선에 관심이 있으며, Python과 SQL로 패턴을 분석하고 결과를 정리하는 일을 좋아합니다.
+          이 페이지는 교육 연습용으로 만든 가상 포트폴리오입니다.
+        </p>
+        <div class="hero-meta">
+          <div class="m"><b>관심 분야</b><span>에너지 데이터 분석</span></div>
+          <div class="m"><b>목표 직무</b><span>데이터 기획 · 분석</span></div>
+          <div class="m"><b>연락처</b><span>seoha@example.com</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="#projects">프로젝트 보기</a>
+          <a class="btn ghost" href="#contact">연락하기</a>
+        </div>
+      </div>
+
+      <!-- 提示词2：内联 SVG 数据工作室插画，包裹在 .scene-motion 中 -->
+      <div class="scene-motion" id="sceneMotion" role="img"
+           aria-label="더블 모니터, 둥근 캐릭터, 나무 책상, 식물과 머그컵이 있는 데이터 작업실 일러스트">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- 背景 -->
+          <rect x="0" y="0" width="420" height="340" rx="18" fill="#fbf3e6"/>
+          <!-- 书架 -->
+          <rect x="34" y="60" width="70" height="120" rx="8" fill="#e8d9bd"/>
+          <rect x="42" y="72" width="12" height="34" fill="#2e4a38"/>
+          <rect x="58" y="72" width="12" height="34" fill="#c05a3a"/>
+          <rect x="74" y="72" width="12" height="34" fill="#3c5f49"/>
+          <rect x="42" y="116" width="44" height="10" rx="3" fill="#d9c69f"/>
+          <!-- 绿植 -->
+          <rect x="330" y="150" width="26" height="40" rx="6" fill="#c98a5e"/>
+          <path d="M343 150 C330 128 338 112 343 104 C348 112 356 128 343 150Z" fill="#3c5f49"/>
+          <path d="M343 150 C328 138 326 122 330 114 C338 122 343 134 343 150Z" fill="#557a5f"/>
+          <!-- 书桌 -->
+          <rect x="80" y="200" width="260" height="16" rx="6" fill="#b98a5e"/>
+          <rect x="100" y="216" width="12" height="70" fill="#a8764a"/>
+          <rect x="308" y="216" width="12" height="70" fill="#a8764a"/>
+          <!-- 双显示器 -->
+          <rect x="110" y="110" width="92" height="62" rx="8" fill="#2e4a38"/>
+          <rect x="118" y="118" width="76" height="46" rx="4" fill="#f5ecdc"/>
+          <polyline points="124,152 138,140 152,146 166,130 184,138" fill="none" stroke="#c05a3a" stroke-width="3"/>
+          <rect x="214" y="110" width="92" height="62" rx="8" fill="#2e4a38"/>
+          <rect x="222" y="118" width="76" height="46" rx="4" fill="#f5ecdc"/>
+          <rect x="228" y="148" width="16" height="10" fill="#3c5f49"/>
+          <rect x="248" y="140" width="16" height="18" fill="#c05a3a"/>
+          <rect x="268" y="134" width="16" height="24" fill="#557a5f"/>
+          <!-- 支架 -->
+          <rect x="150" y="172" width="12" height="12" fill="#2e4a38"/>
+          <rect x="254" y="172" width="12" height="12" fill="#2e4a38"/>
+          <!-- 角色（圆滚滚） -->
+          <circle cx="190" cy="186" r="26" fill="#f0c9a8"/>
+          <path d="M168 178 Q190 156 212 178 L212 170 Q190 150 168 170Z" fill="#3c5f49"/>
+          <circle cx="182" cy="186" r="3" fill="#2b332c"/>
+          <circle cx="198" cy="186" r="3" fill="#2b332c"/>
+          <path d="M184 196 Q190 200 196 196" stroke="#2b332c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- 办公椅 -->
+          <rect x="170" y="212" width="40" height="34" rx="10" fill="#3c5f49"/>
+          <rect x="188" y="246" width="4" height="18" fill="#2e4a38"/>
+          <circle cx="190" cy="268" r="6" fill="#2e4a38"/>
+          <!-- 马克杯 -->
+          <rect x="300" y="178" width="22" height="20" rx="4" fill="#c05a3a"/>
+          <path d="M322 182 q10 2 0 12" fill="none" stroke="#c05a3a" stroke-width="3"/>
+          <!-- 桌上书本 -->
+          <rect x="96" y="186" width="30" height="8" rx="2" fill="#557a5f"/>
+          <rect x="96" y="178" width="24" height="8" rx="2" fill="#d9c69f"/>
+          <!-- 对话气泡 -->
+          <rect x="244" y="40" width="132" height="34" rx="10" fill="#fff"/>
+          <text x="256" y="61" font-size="12" fill="#2e4a38" font-family="sans-serif">TODAY'S QUESTION</text>
+        </svg>
+        <p class="scene-caption">이 일러스트는 모니터 앞에서 데이터를 살펴보는 작업실 풍경을 표현한 것입니다. 캐릭터·식물·머그컵은 포트폴리오의 따뜻한 분위기를 담고 있습니다.</p>
+        <div class="motion-controls">
+          <button class="btn small" id="motionToggle" aria-pressed="false">동작 멈춤</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 项目 ===== -->
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="sec-title">Projects</h2>
+      <p class="sec-sub">문제 · 내 역할 · 방법과 결과를 기준으로 정리한 가상 프로젝트입니다.</p>
+      <div class="proj-grid">
+        <article class="proj-card">
+          <span class="kicker">Data Challenge · 가상</span>
+          <h3>별솝 캠퍼스 전력 수요 예측</h3>
+          <p>캠퍼스 전력 사용량 데이터로 사용 패턴을 파악하고 예측 가능성을 확인한 챌린지 프로젝트입니다.</p>
+          <div class="card-tags"><span>Python</span><span>시계열</span><span>SQL</span></div>
+          <button class="open-detail" data-project="p1">자세히 보기 ↗</button>
+        </article>
+        <article class="proj-card">
+          <span class="kicker">Target Company · 가상</span>
+          <h3>Moabit 에너지 고객 행동 분석</h3>
+          <p>요금 변화에 따른 고객 반응을 분석해 서비스 개선 방향을 정리한 분석 과제입니다.</p>
+          <div class="card-tags"><span>Pandas</span><span>시각화</span><span>설문 데이터</span></div>
+          <button class="open-detail" data-project="p2">자세히 보기 ↗</button>
+        </article>
+        <article class="proj-card">
+          <span class="kicker">Internship · 가상</span>
+          <h3>Yeoul Data Lab 자료 정리</h3>
+          <p>연구실 내 공개용 자료 주제를 분류하고 표준화된 목록표를 만든 인턴십 업무입니다.</p>
+          <div class="card-tags"><span>SQL</span><span>문서 정리</span><span>Excel</span></div>
+          <button class="open-detail" data-project="p3">자세히 보기 ↗</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 技能 + 活动 ===== -->
+  <section id="skills">
+    <div class="wrap two-col">
+      <div class="panel">
+        <h2 class="sec-title" style="font-size:22px;">Skills</h2>
+        <p class="sec-sub">실제 사용 경험을 기준으로 연습한 도구입니다.</p>
+        <div class="skill-list">
+          <span>Python (Pandas)</span>
+          <span>SQL</span>
+          <span>데이터 시각화</span>
+          <span>Excel / 구글 시트</span>
+          <span>발표 문서 작성</span>
+        </div>
+      </div>
+      <div class="panel" id="journey">
+        <h2 class="sec-title" style="font-size:22px;">Activity</h2>
+        <p class="sec-sub">시간 · 역할 · 성과를 기준으로 정리했습니다.</p>
+        <ul class="timeline">
+          <li>
+            <div class="when">2024 · 가상 인턴십</div>
+            <div class="what">Yeoul Data Lab 인턴</div>
+            <div class="desc">외부 공개 자료 목록을 분류하고 표준 항목을 정리하는 업무를 보조했습니다.</div>
+          </li>
+          <li>
+            <div class="when">2025 · 학습 모임</div>
+            <div class="what">Dodam 데이터 학습 그룹</div>
+            <div class="desc">SQL과 시계열 분석 예제를 함께 풀고 결과를 공유하는 스터디에 참여했습니다.</div>
+          </li>
+          <li>
+            <div class="when">2025 · 대회</div>
+            <div class="what">Byeolsup 데이터 챌린지</div>
+            <div class="desc">캠퍼스 전력 데이터 예측 과제에 참가해 전처리와 모델 비교를 담당했습니다.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系 ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Contact</h2>
+        <p>아래 예시 이메일로 연락할 수 있습니다. (모든 정보는 가상입니다.)</p>
+        <p style="margin-top:10px;font-size:18px;"><a href="mailto:seoha@example.com">seoha@example.com</a></p>
+      </div>
+      <p class="disclaimer">※ 본 페이지의 학력·프로젝트·인턴십·수상 경력은 교육 연습을 위한 가상 설정이며, 실제 경험과 무관합니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Yun Seoha · AI Portfolio Lab (연습용 가상 페이지)</footer>
+
+<!-- ===== 项目详情弹窗 ===== -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="닫기">×</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ========== 项目详情数据 ========== */
+const PROJECTS = {
+  p1:{
+    title:"별솝 캠퍼스 전력 수요 예측",
+    rows:[
+      ["문제","캠퍼스 전력 사용량 데이터로 사용 패턴을 파악하고, 단기 수요를 예측할 수 있는지 확인하는 과제였습니다."],
+      ["내 역할","데이터 전처리와 시계열 모델 비교를 담당했습니다."],
+      ["방법","날씨·요일·과거 사용량을 비교하고 이동평균과 지수평활 모델로 패턴을 학습했습니다."],
+      ["결과·배움","시간대별 사용량 패턴을 정리할 수 있었습니다. 우수상 등 수상 내역은 가상 설정이며 실제 성과는 아닙니다."]
+    ]
+  },
+  p2:{
+    title:"Moabit 에너지 고객 행동 분석",
+    rows:[
+      ["문제","에너지 요금 변화에 따른 고객 반응을 분석해 서비스 개선 방향을 도출하는 것이 목표였습니다."],
+      ["내 역할","설문 데이터 정리와 시각화 차트 작성을 담당했습니다."],
+      ["방법","Python(Pandas)과 SQL로 결측치를 정리하고, 그룹별 평균과 분포를 비교했습니다."],
+      ["결과·배움","고객 세그먼트별 선호 요금제 차이를 정리했습니다. 본 프로젝트는 가상으로 작성된 연습용 과제입니다."]
+    ]
+  },
+  p3:{
+    title:"Yeoul Data Lab 자료 정리",
+    rows:[
+      ["문제","연구실 내 외부 공개가 가능한 자료 주제 목록을 체계적으로 정리해야 했습니다."],
+      ["내 역할","문서 분류와 표준화된 항목 정리를 보조했습니다."],
+      ["방법","SQL로 테이블을 조회하고, 정리표 양식에 맞춰 목록을 작성했습니다."],
+      ["결과·배움","공유 가능한 자료 목록표를 완성했습니다. 해당 인턴십 경험은 가상 설정입니다."]
+    ]
+  }
+};
+
+/* ========== 菜单 / 弹窗交互 ========== */
+const navToggle=document.getElementById('navToggle');
+const menu=document.getElementById('menu');
+navToggle.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+const mask=document.getElementById('modalMask');
+const modalTitle=document.getElementById('modalTitle');
+const modalBody=document.getElementById('modalBody');
+document.querySelectorAll('.open-detail').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const p=PROJECTS[btn.dataset.project];
+    modalTitle.textContent=p.title;
+    modalBody.innerHTML=p.rows.map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+    mask.classList.add('open');
+  });
+});
+function closeModal(){mask.classList.remove('open');}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+mask.addEventListener('click',e=>{if(e.target===mask)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ========== 提示词3：工作室轻微动态效果 ========== */
+(function(){
+  const scene=document.getElementById('sceneMotion');
+  const toggle=document.getElementById('motionToggle');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let paused=false;          // 用户手动暂停
+  let visible=true;          // 标签页是否可见
+  let mouseX=0, mouseY=0;    // 鼠标归一化位置 -1 ~ 1
+  let tiltX=0, tiltY=0;      // 当前倾斜角度
+  let rafId=null;
+  const PERIOD=7000;         // 7秒一个周期
+  const FLOAT=5;             // 上下浮动约 5px
+  const TILT_MAX=4;          // 倾斜最大 4deg
+  const SCROLL_MAX=20;       // 滚动最多向上 20px
+
+  function render(now){
+    // 基础浮动（正弦）
+    const t=(now%PERIOD)/PERIOD*Math.PI*2;
+    let fy=Math.sin(t)*FLOAT;
+
+    // 滚动响应：最多上移 20px
+    const scrollUp=Math.min(window.scrollY*0.1, SCROLL_MAX);
+
+    // 鼠标跟随倾斜（PC 端）
+    tiltY += (mouseX*TILT_MAX - tiltY)*0.08;
+    tiltX += (-mouseY*TILT_MAX - tiltX)*0.08;
+
+    scene.style.transform=
+      `translate3d(0, ${fy - scrollUp}px, 0) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+
+    rafId=requestAnimationFrame(render);
+  }
+
+  function start(){ if(rafId===null && !reduce.matches) rafId=requestAnimationFrame(render); }
+  function stop(){ if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;} }
+
+  function updateRunning(){
+    if(paused || !visible || reduce.matches){ stop(); scene.style.transform='none'; }
+    else start();
+  }
+
+  // 暂停按钮
+  toggle.addEventListener('click',()=>{
+    paused=!paused;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent=paused?'동작 다시 시작':'동작 멈춤';
+    updateRunning();
+  });
+
+  // 鼠标跟踪：仅 PC（有指针且非触摸）
+  const fine=window.matchMedia('(hover:hover) and (pointer:fine)');
+  if(fine.matches){
+    scene.addEventListener('mousemove',e=>{
+      const r=scene.getBoundingClientRect();
+      mouseX=((e.clientX-r.left)/r.width)*2-1;
+      mouseY=((e.clientY-r.top)/r.height)*2-1;
+    });
+    scene.addEventListener('mouseleave',()=>{mouseX=0;mouseY=0;});
+  }
+
+  // 标签页隐藏时暂停动画
+  document.addEventListener('visibilitychange',()=>{
+    visible=!document.hidden;
+    updateRunning();
+  });
+
+  // 系统减少动态偏好变化时重新评估
+  reduce.addEventListener('change',updateRunning);
+
+  updateRunning();
+})();
+</script>
+</body>
+</html>
